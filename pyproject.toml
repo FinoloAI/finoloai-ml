@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "finolo-engine"
+version = "0.1.0"
+description = "Risk analytics and research models behind Finolo AI (Beta, GARCH, LSTM volatility)."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = [
+  "numpy>=2.0",
+  "pandas>=2.2",
+  "scikit-learn>=1.5",
+  "arch>=7.0",
+  "yfinance>=0.2.50",
+]
+
+[project.optional-dependencies]
+lstm = ["tensorflow-cpu>=2.20"]
+scripts = ["scipy>=1.13", "keras>=3.0"]
+dev = ["pytest>=8"]
+
+[tool.setuptools.packages.find]
+include = ["finolo_engine*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
