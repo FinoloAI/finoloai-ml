@@ -4,8 +4,8 @@ Risk analytics and research models behind **Finolo AI**, packaged as `finolo_eng
 [finoloai-app](https://github.com/FinoloAI/finoloai-app).
 
 ```bash
-pip install "finolo-engine @ git+https://github.com/FinoloAI/finoloai-ml@v0.1.0"
-pip install "finolo-engine[lstm] @ git+https://github.com/FinoloAI/finoloai-ml@v0.1.0"   # + TensorFlow for LSTM models
+pip install "finolo-engine @ git+https://github.com/FinoloAI/finoloai-ml@v0.1.1"
+pip install "finolo-engine[lstm] @ git+https://github.com/FinoloAI/finoloai-ml@v0.1.1"   # + TensorFlow for LSTM models
 ```
 
 ## What's inside

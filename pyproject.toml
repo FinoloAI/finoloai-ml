@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "finolo-engine"
-version = "0.1.0"
+version = "0.1.1"
 description = "Risk analytics and research models behind Finolo AI (Beta, GARCH, LSTM volatility)."
 readme = "README.md"
 license = { text = "MIT" }

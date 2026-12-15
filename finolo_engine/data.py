@@ -1,12 +1,19 @@
 """Market data access (Yahoo Finance via yfinance)."""
 
 import logging
+import threading
 import time
 from datetime import date, timedelta
 
 import pandas as pd
 
 log = logging.getLogger(__name__)
+
+# yf.download keeps per-call results in module-level globals, so two downloads
+# running at the same time in one process can swap data between them. That
+# silently corrupted a backtest during testing (one stock's prices came from
+# another request). Serialise all downloads in the process.
+_DOWNLOAD_LOCK = threading.Lock()
 
 
 def fetch_closes(tickers: list[str], start: date, end: date, retries: int = 2) -> pd.DataFrame:
@@ -20,15 +27,16 @@ def fetch_closes(tickers: list[str], start: date, end: date, retries: int = 2) -
     last_exc: Exception | None = None
     for attempt in range(retries + 1):
         try:
-            raw = yf.download(
-                tickers,
-                start=start.isoformat(),
-                end=(end + timedelta(days=1)).isoformat(),
-                auto_adjust=True,
-                progress=False,
-                threads=True,
-                group_by="column",
-            )
+            with _DOWNLOAD_LOCK:
+                raw = yf.download(
+                    tickers,
+                    start=start.isoformat(),
+                    end=(end + timedelta(days=1)).isoformat(),
+                    auto_adjust=True,
+                    progress=False,
+                    threads=True,
+                    group_by="column",
+                )
             break
         except Exception as exc:  # network hiccups
             last_exc = exc

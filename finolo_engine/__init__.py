@@ -11,4 +11,4 @@ data       Daily closes from Yahoo Finance
 universe   NIFTY 50 constituents and sectors
 """
 
-__version__ = "0.1.0"
+__version__ = "0.1.1"
